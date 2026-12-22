@@ -1,0 +1,32 @@
+---
+- name: Require the package to deploy
+  ansible.builtin.assert:
+    that: package_file is defined
+
+- name: Application pool
+  community.windows.win_iis_webapppool:
+    name: "{{ iis_app_pool }}"
+    state: started
+    attributes:
+      managedRuntimeVersion: v4.0
+
+- name: Web site
+  community.windows.win_iis_website:
+    name: "{{ iis_site_name }}"
+    state: started
+    port: "{{ iis_port }}"
+    ssl: true
+    application_pool: "{{ iis_app_pool }}"
+    physical_path: "{{ iis_physical_path }}"
+
+- name: Copy the Web Deploy package
+  ansible.windows.win_copy:
+    src: "{{ package_file }}"
+    dest: "{{ package_dest }}"
+
+- name: Deploy it with Web Deploy
+  ansible.windows.win_command: >-
+    "{{ msdeploy_exe }}" -verb:sync
+    -source:package="{{ package_dest }}"
+    -dest:auto
+    -setParam:name="IIS Web Application Name",value="{{ iis_site_name }}"

@@ -1,0 +1,12 @@
+---
+# Deploys the back-office web application (store-admin) to IIS.
+# Run by store-admin's Azure Pipeline with -e package_file=<the Web Deploy package>.
+- name: Deploy store-admin
+  hosts: iis_backoffice
+  vars:
+    iis_site_name: StoreAdmin
+    iis_app_pool: StoreAdmin
+    iis_physical_path: D:\Sites\StoreAdmin
+    iis_port: 443
+  roles:
+    - role: iis_site

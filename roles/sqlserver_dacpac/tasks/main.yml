@@ -1,0 +1,17 @@
+---
+- name: Require the dacpac to publish
+  ansible.builtin.assert:
+    that: dacpac_file is defined
+
+- name: Copy the dacpac to the database server
+  ansible.windows.win_copy:
+    src: "{{ dacpac_file }}"
+    dest: "{{ dacpac_dest }}"
+
+- name: Publish it with SqlPackage
+  ansible.windows.win_command: >-
+    "{{ sqlpackage_exe }}" /Action:Publish
+    /SourceFile:"{{ dacpac_dest }}"
+    /TargetServerName:localhost
+    /TargetDatabaseName:{{ erp_database }}
+    /p:BlockOnPossibleDataLoss=true

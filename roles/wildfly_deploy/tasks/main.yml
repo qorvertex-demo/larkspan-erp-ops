@@ -1,0 +1,27 @@
+---
+# WildFly's deployment scanner picks up a WAR copied into standalone/deployments
+# and writes <name>.deployed (or .failed) beside it.
+- name: Require the WAR to deploy
+  ansible.builtin.assert:
+    that:
+      - war_file is defined
+      - deployment_name is defined
+
+- name: Copy the WAR into the deployments directory
+  ansible.builtin.copy:
+    src: "{{ war_file }}"
+    dest: "{{ wildfly_home }}/standalone/deployments/{{ deployment_name }}"
+    owner: "{{ wildfly_user }}"
+    group: "{{ wildfly_user }}"
+    mode: "0644"
+
+- name: Wait for WildFly to deploy it
+  ansible.builtin.wait_for:
+    path: "{{ wildfly_home }}/standalone/deployments/{{ deployment_name }}.deployed"
+    timeout: "{{ wildfly_deploy_timeout }}"
+
+- name: Fail if the deployment failed
+  ansible.builtin.stat:
+    path: "{{ wildfly_home }}/standalone/deployments/{{ deployment_name }}.failed"
+  register: failed_marker
+  failed_when: failed_marker.stat.exists

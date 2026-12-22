@@ -1,0 +1,11 @@
+---
+# Deploys erp-order-service's WAR to the ERP WildFly hosts, one at a time.
+# Run by erp-order-service's Jenkinsfile with -e war_file=<the built WAR>.
+- name: Deploy erp-order-service
+  hosts: wildfly_erp
+  serial: 1
+  become: true
+  vars:
+    deployment_name: erp-order-service.war
+  roles:
+    - role: wildfly_deploy

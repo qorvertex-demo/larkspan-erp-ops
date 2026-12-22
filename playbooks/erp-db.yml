@@ -1,0 +1,8 @@
+---
+# Publishes erp-db's dacpac to the ERP SQL Server. SqlPackage compares the
+# model with the live database and applies the difference.
+# Run by erp-db's Jenkinsfile with -e dacpac_file=<the built dacpac>.
+- name: Publish the ERP database
+  hosts: sqlserver_erp
+  roles:
+    - role: sqlserver_dacpac

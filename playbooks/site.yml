@@ -1,0 +1,6 @@
+---
+# Everything, in dependency order: the database first, then what reads it.
+- import_playbook: erp-db.yml
+- import_playbook: erp-order-service.yml
+- import_playbook: erp-billing.yml
+- import_playbook: store-admin.yml

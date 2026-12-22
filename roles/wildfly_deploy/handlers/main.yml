@@ -1,0 +1,5 @@
+---
+- name: restart wildfly
+  ansible.builtin.service:
+    name: wildfly
+    state: restarted
