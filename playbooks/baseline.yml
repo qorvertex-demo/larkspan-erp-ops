@@ -1,0 +1,21 @@
+---
+# What every data-centre server has before an application lands on it. Run by
+# the cloud team after patching; the application playbooks assume it.
+- name: Linux baseline
+  hosts: linux
+  become: true
+  roles:
+    - larkspan.platform.common
+    - role: larkspan.platform.monitoring_agent
+      monitoring_collector: https://metrics.dc1.larkspan.example:4317
+
+- name: Java for the WildFly servers
+  hosts: wildfly_erp
+  become: true
+  roles:
+    - larkspan.platform.java_runtime
+
+- name: Windows baseline
+  hosts: windows
+  roles:
+    - larkspan.platform.iis_baseline

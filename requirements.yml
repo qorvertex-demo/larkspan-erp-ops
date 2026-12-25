@@ -1,0 +1,11 @@
+# The cloud team's shared roles, the larkspan.platform collection
+# (ansible-roles), pinned by tag, and the Windows collections. Install with
+#   ansible-galaxy collection install -r requirements.yml
+collections:
+  - name: git+https://github.com/qorvertex-demo/larkspan-ansible-roles.git
+    type: git
+    version: v2.0.0
+  - name: ansible.windows
+    version: 2.5.0
+  - name: community.windows
+    version: 2.3.0

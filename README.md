@@ -26,6 +26,8 @@ playbooks/                              one per application, plus site.yml
 roles/wildfly_deploy                    copy a WAR into standalone/deployments and wait for .deployed
 roles/sqlserver_dacpac                  SqlPackage /Action:Publish
 roles/iis_site                          app pool, site, msdeploy
+playbooks/baseline.yml                  every server first: the cloud team's larkspan.platform roles
+                                        (ansible-roles, pinned in requirements.yml)
 ```
 
 ## Checked, never run
